@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHI SYSTEM | University Portal</title>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236558e8'/%3E%3Ctext x='50' y='62' font-size='32' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ECHI%3C/text%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+<section id="loginScreen" class="login-screen">
+    <div class="login-decoration decoration-one"></div>
+    <div class="login-decoration decoration-two"></div>
+
+    <div class="login-card">
+        <div class="brand-logo">CHI</div>
+
+        <p class="eyebrow" data-en="UNIVERSITY PORTAL" data-ar="بوابة الجامعة">UNIVERSITY PORTAL</p>
+
+        <!-- LOGIN PANEL -->
+        <div id="loginPanel">
+            <h1 data-en="Welcome Back" data-ar="مرحباً بعودتك">Welcome Back</h1>
+
+            <p class="login-subtitle"
+               data-en="Sign in to access your university account"
+               data-ar="سجل الدخول للوصول إلى حسابك الجامعي">
+                Sign in to access your university account
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginName" data-en="Username" data-ar="اسم المستخدم">Username</label>
+                    <input
+                        type="text"
+                        id="loginName"
+                        placeholder="Enter your username"
+                        data-placeholder-en="Enter your username"
+                        data-placeholder-ar="أدخل اسم المستخدم"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword" data-en="Password" data-ar="كلمة المرور">Password</label>
+
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            data-placeholder-en="Enter your password"
+                            data-placeholder-ar="أدخل كلمة المرور"
+                            autocomplete="current-password"
+                            required>
+
+                        <button type="button" class="eye-button" id="togglePassword">◉</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-button login-submit" id="loginSubmit">
+                    <span data-en="Sign In" data-ar="تسجيل الدخول">Sign In</span>
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <p class="login-footnote">
+                <span data-en="Don't have an account?" data-ar="ليس لديك حساب؟">Don't have an account?</span>
+                <button type="button" class="text-button" id="showRegisterButton"
+                        data-en="Create Account" data-ar="إنشاء حساب">Create Account</button>
+            </p>
+        </div>
+
+        <!-- REGISTER PANEL -->
+        <div id="registerPanel" class="hidden">
+
+            <h1 data-en="Create Account" data-ar="إنشاء حساب">Create Account</h1>
+
+            <p class="login-subtitle"
+               data-en="Register your university student account"
+               data-ar="أنشئ حسابك الجامعي">
+                Register your university student account
+            </p>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="registerUsername">Username</label>
+                    <input type="text" id="registerUsername" placeholder="Choose username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="At least 8 characters" minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerFullName">Full Name</label>
+                    <input type="text" id="registerFullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerStudentNumber">Student Number</label>
+                    <input type="text" id="registerStudentNumber" placeholder="Enter student number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerDepartment">Department</label>
+                    <input type="text" id="registerDepartment" placeholder="Enter department" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerAcademicYear">Academic Year</label>
+                    <input type="number" id="registerAcademicYear" min="1" max="7" placeholder="Example: 4" required>
+                </div>
+
+                <button type="submit" class="primary-button login-submit" id="registerSubmit">
+                    <span>Create Account</span>
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <p class="login-footnote">
+                <span>Already have an account?</span>
+                <button type="button" class="text-button" id="showLoginButton">Sign In</button>
+            </p>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- APPLICATION -->
+<div id="appScreen" class="app-screen hidden">
+
+<header class="topbar">
+
+    <div class="topbar-brand">
+        <div class="small-logo">CHI</div>
+        <div>
+            <strong>CHI SYSTEM</strong>
+            <span data-en="University Portal" data-ar="بوابة الجامعة">University Portal</span>
+        </div>
+    </div>
+
+    <div class="topbar-actions">
+
+        <button id="translateButton" class="top-action" type="button">
+            <span>文</span>
+            <span data-en="Translate This Page" data-ar="ترجمة هذه الصفحة">Translate This Page</span>
+        </button>
+
+        <button id="themeButton" class="icon-action" type="button" title="Toggle theme">☾</button>
+
+        <button id="menuButton" class="menu-button" type="button" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+
+    </div>
+</header>
+
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+<aside id="sidebar" class="sidebar">
+
+    <div class="sidebar-heading">
+        <div class="small-logo">CHI</div>
+        <div>
+            <strong>CHI SYSTEM</strong>
+            <small data-en="Student Dashboard" data-ar="لوحة الطالب">Student Dashboard</small>
+        </div>
+    </div>
+
+    <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">S</div>
+        <div class="sidebar-user-info">
+            <strong id="sidebarName">Student</strong>
+            <small id="sidebarEmail">student@example.com</small>
+        </div>
+    </div>
+
+    <nav class="side-navigation">
+
+        <p class="nav-caption" data-en="MAIN MENU" data-ar="القائمة الرئيسية">MAIN MENU</p>
+
+        <button class="nav-item active" data-page="home">
+            <span class="nav-icon">⌂</span>
+            <span data-en="Home" data-ar="الرئيسية">Home</span>
+        </button>
+
+        <button class="nav-item" data-page="profile">
+            <span class="nav-icon">♙</span>
+            <span data-en="Personal Information" data-ar="البيانات الشخصية">Personal Information</span>
+        </button>
+
+        <button class="nav-item" data-page="courses">
+            <span class="nav-icon">▤</span>
+            <span data-en="Courses" data-ar="المقررات الدراسية">Courses</span>
+        </button>
+
+        <button class="nav-item" data-page="registration">
+            <span class="nav-icon">▣</span>
+            <span data-en="Course Registration" data-ar="تسجيل المواد">Course Registration</span>
+        </button>
+
+        <div class="sidebar-divider"></div>
+
+        <button class="nav-item logout-item" id="logoutButton">
+            <span class="nav-icon">↪</span>
+            <span data-en="Log Out" data-ar="تسجيل الخروج">Log Out</span>
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <span>CHI SYSTEM</span>
+        <small data-en="University Portal" data-ar="بوابة الجامعة">University Portal</small>
+    </div>
+
+</aside>
+
+
+<main class="main-content">
+
+    <!-- HOME -->
+    <section id="homePage" class="page-section home-only">
+        <div class="welcome-banner">
+            <h1 data-en="Welcome to the University System" data-ar="مرحباً بك في النظام الجامعي">
+                Welcome to the University System
+            </h1>
+        </div>
+    </section>
+
+
+    <!-- PROFILE -->
+    <section id="profilePage" class="page-section hidden">
+
+        <div class="page-heading">
+            <p class="eyebrow" data-en="ACCOUNT SETTINGS" data-ar="إعدادات الحساب">ACCOUNT SETTINGS</p>
+            <h1 data-en="Personal Information" data-ar="البيانات الشخصية">Personal Information</h1>
+            <p data-en="View your account information." data-ar="عرض بيانات حسابك.">View your account information.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">S</div>
+                <div>
+                    <h2 id="profileDisplayName">Student</h2>
+                    <p data-en="University Account" data-ar="الحساب الجامعي">University Account</p>
+                </div>
+            </div>
+
+            <form id="profileForm" class="profile-form">
+
+                <div class="form-group">
+                    <label for="profileName">Username</label>
+                    <input type="text" id="profileName" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileEmail">Email Address</label>
+                    <input type="text" id="profileEmail" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileId">User ID</label>
+                    <input type="text" id="profileId" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileDepartment">Role</label>
+                    <input type="text" id="profileDepartment" readonly>
+                </div>
+
+            </form>
+
+        </div>
+    </section>
+
+
+    <!-- COURSES -->
+    <section id="coursesPage" class="page-section hidden">
+
+        <div class="page-heading">
+            <p class="eyebrow" data-en="ACADEMIC CONTENT" data-ar="المحتوى الأكاديمي">ACADEMIC CONTENT</p>
+            <h1 data-en="Study Courses" data-ar="المقررات الدراسية">Study Courses</h1>
+            <p data-en="Select a course to view its available materials." data-ar="اختر مادة لعرض محتواها المتاح.">
+                Select a course to view its available materials.
+            </p>
+        </div>
+
+        <div id="coursesList" class="courses-grid"></div>
+
+        <div id="courseDetails" class="course-details hidden">
+
+            <button id="backToCourses" class="back-button">
+                ← <span data-en="Back to Courses" data-ar="العودة إلى المقررات">Back to Courses</span>
+            </button>
+
+            <div class="course-detail-heading">
+                <div class="course-detail-icon" id="detailCourseIcon">▤</div>
+                <div>
+                    <p class="eyebrow" data-en="COURSE MATERIALS" data-ar="محتوى المادة">COURSE MATERIALS</p>
+                    <h2 id="detailCourseName">Course Name</h2>
+                </div>
+            </div>
+
+            <div class="course-tabs">
+                <button class="course-tab active" data-tab="lectures">Lectures / Book</button>
+                <button class="course-tab" data-tab="sheets">Worksheets</button>
+                <button class="course-tab" data-tab="absence">Absence</button>
+            </div>
+
+            <div id="courseTabContent" class="course-tab-content"></div>
+
+        </div>
+    </section>
+
+
+    <!-- REGISTRATION -->
+    <section id="registrationPage" class="page-section hidden">
+
+        <div class="page-heading">
+            <p class="eyebrow" data-en="UNIVERSITY SERVICES" data-ar="خدمات الجامعة">UNIVERSITY SERVICES</p>
+            <h1 data-en="Course Registration" data-ar="تسجيل المواد">Course Registration</h1>
+        </div>
+
+        <div class="suspended-card">
+            <div class="suspended-icon">!</div>
+            <h2 data-en="Course Registration" data-ar="تسجيل المواد">Course Registration</h2>
+            <p id="suspensionMessage">
+                Course registration is not connected yet.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+</div>
+
+
+<!-- MESSAGE MODAL -->
+<div id="messageModal" class="modal hidden">
+
+    <div class="modal-card">
+        <button class="modal-close" id="closeModal">×</button>
+        <div class="modal-icon">✦</div>
+        <h2 id="modalTitle">Message</h2>
+        <p id="modalMessage"></p>
+        <button class="primary-button modal-ok" id="modalOk">OK</button>
+    </div>
+
+</div>
+
+</body>
+</html>
